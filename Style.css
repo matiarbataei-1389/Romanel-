@@ -362,21 +362,33 @@ section > p {
   transform: translateY(0);
 }
 
-/* ---------- Footer ---------- */
+/* ============================================
+   FOOTER & CONTACT BOX
+   ============================================ */
+
 footer {
   background: var(--bg-darker);
   border-top: 1px solid rgba(229, 196, 131, 0.15);
-  padding: 60px 20px 50px;
+  padding: 60px 20px 40px;
   text-align: center;
-  overflow: hidden;
 }
 
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* بخش برند فوتر */
 .footer-brand-container {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
-  margin-bottom: 12px;
+  margin-bottom: 5px;
 }
 
 .footer-logo {
@@ -395,69 +407,93 @@ footer {
   font-size: 0.8rem;
   letter-spacing: 5px;
   color: var(--gold-dark);
-  margin-bottom: 15px;
 }
 
 .footer-tagline {
   font-size: 0.95rem;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 30px;
 }
 
-/* ============================================
-   CONTACT BOX — کادر ارتباط با ما
-   ============================================ */
-
-.contact-box {
-  position: relative;
-  max-width: 460px;
-  margin: 45px auto 0;
-  padding: 2px;
-  border-radius: 24px;
-  background: linear-gradient(135deg,
-    rgba(229, 196, 131, 0.65),
-    rgba(229, 196, 131, 0.05) 30%,
-    rgba(229, 196, 131, 0.05) 70%,
-    rgba(229, 196, 131, 0.65));
-  overflow: hidden;
-  isolation: isolate;
+/* کادر ارتباط با ما (شبیه عکس) */
+.contact-box-style {
+  width: 100%;
+  max-width: 500px;
+  text-align: right;
+  margin-top: 10px;
+  padding: 30px 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.contact-box::before {
-  content: '';
-  position: absolute;
-  inset: -130%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(229, 196, 131, 0.9) 40deg,
-    transparent 90deg,
-    transparent 180deg,
-    rgba(255, 255, 255, 0.75) 220deg,
-    transparent 270deg,
-    transparent 360deg
-  );
-  animation: rotateGlow 6s linear infinite;
-  z-index: 0;
-  opacity: 0.6;
+.contact-heading {
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
 }
 
-@keyframes rotateGlow {
-  to { transform: rotate(360deg); }
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.contact-box-inner {
-  position: relative;
-  z-index: 1;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 30% 0%, rgba(229, 196, 131, 0.14), transparent 60%),
-    radial-gradient(circle at 80% 100%, rgba(229, 196, 131, 0.08), transparent 55%),
-    linear-gradient(160deg, #151515 0%, #0a0a0a 100%);
-  backdrop-filter: blur(10px);
-  padding: 28px 25px 30px;
-  text-align: center;
-  overflow: hidden;
+.contact-list li {
+  margin: 0;
 }
 
-.contact-box
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: #b0b0b0;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-link:hover {
+  color: var(--gold);
+  transform: translateX(-5px);
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #777;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover .contact-icon {
+  color: var(--gold);
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-text {
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .contact-box-style {
+    padding: 20px 10px;
+  }
+  .contact-link {
+    gap: 12px;
+  }
+  .contact-text {
+    font-size: 0.9rem;
+  }
+}
